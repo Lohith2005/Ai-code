@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: codeanalyzerbackend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port 8000
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false

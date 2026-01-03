@@ -1,0 +1,57 @@
+Deployment Instructions:
+
+Deploy to Render:
+
+Create a new Web Service on Render
+
+Connect your GitHub repository
+
+Set these environment variables:
+
+text
+PORT=8000
+GEMINI_API_KEY=your_gemini_api_key_here
+PYTHON_VERSION=3.11
+Build command: pip install -r requirements.txt
+
+Start command: python main.py
+
+Use the free instance type to start
+
+Update your frontend:
+
+In your React/Vite frontend, update the API base URL to point to your Render URL
+
+Example in your frontend config:
+
+typescript
+// In your frontend configuration
+export const API_BASE_URL = import.meta.env.PROD 
+  ? "https://your-render-app.onrender.com" 
+  : "http://localhost:8000";
+requirements.txt:
+
+txt
+fastapi==0.104.1
+uvicorn==0.24.0
+google-generativeai==0.3.2
+pydantic==2.5.0
+python-multipart==0.0.6
+python-dotenv==1.0.0
+Key Changes Made:
+
+Combined functionality: The new main.py handles both code analysis endpoints
+
+Compatible API: Maintains the same /api/analyze and /api/analyses endpoints
+
+Rate limiting: Preserves the 3-second rate limit
+
+Gemini AI integration: Uses Google's Gemini for code analysis
+
+In-memory storage: Stores recent analyses (limit 1000)
+
+Fallback analysis: Provides basic analysis if Gemini fails
+
+Render-ready: Configured for Render deployment with proper CORS
+
+The routes.ts file now acts as a proxy to your Render backend, giving you flexibility to switch between local and deployed backends.
